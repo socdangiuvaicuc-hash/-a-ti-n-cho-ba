@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baccarat Cinematic Evolution</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;600;900&display=swap');
+
+        :root {
+            --gold-gradient: linear-gradient(135deg, #c5a059 0%, #f7ef8a 50%, #c5a059 100%);
+            --table-depth: radial-gradient(circle at 50% -20%, #2a6e43 0%, #0d2b18 80%, #051109 100%);
+            --player: #00a2ff; --banker: #ff3e3e; --tie: #2ecc71;
+        }
+
+        body {
+            margin: 0; background: #000; color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; perspective: 2000px;
+        }
+
+        /* --- CINEMATIC STAGE --- */
+        .stage {
+            position: relative; width: 1400px; height: 900px;
+            background: var(--table-depth);
+            border: 20px solid #1a110a; border-radius: 600px 600px 80px 80px;
+            box-shadow: 0 100px 200px rgba(0,0,0,1), inset 0 0 300px rgba(0,0,0,0.8);
+            animation: cameraSway 10s ease-in-out infinite;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        @keyframes cameraSway {
+            0%, 100% { transform: rotateX(2deg) rotateY(-1deg) scale(1); }
+            50% { transform: rotateX(1deg) rotateY(1deg) scale(1.02); }
+        }
+
+        /* --- SKELETAL DEALER 3.0 --- */
+        .dealer-area {
+            position: absolute; top: -140px; width: 600px; height: 500px;
+        }
+        .dealer-container { position: relative; width: 100%; height: 100%; animation: breathe 4s ease-in-out infinite; }
+        
+        .dealer-body {
+            position: absolute; bottom: 0; left: 175px; width: 250px; height: 300px;
+            background: #111; border-radius: 80px 80px 0 0;
+            background-image: linear-gradient(to right, #000, #222 50%, #000);
+        }
+        .shoulder-l, .shoulder-r {
+            position: absolute; top: 30px; width: 50px; height: 50px; background: #111; border-radius: 50%;
+        }
+        .shoulder-l { left: -15px; } .shoulder-r { right: -15px; }
+
+        .arm {
+            position: absolute; top: 20px; width: 35px; height: 140px;
+            background: #f3cbb1; border-radius: 20px; transform-origin: top center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .arm-l { left: 0; transform: rotate(15deg); }
+        .arm-r { right: 0; transform: rotate(-15deg); }
+
+        .forearm {
+            position: absolute; bottom: -120px; width: 100%; height: 130px;
+            background: #f3cbb1; border-radius: 20px; transform-origin: top center;
+        }
+        .hand { position: absolute; bottom: -30px; width: 55px; height: 55px; background: #f3cbb1; border-radius: 50%; }
+
+        @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+
+        /* Hoạt ảnh múa tay chuyên nghiệp */
+        .dealing .arm-l { animation: dealL 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+        .dealing .arm-r { animation: dealR 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+
+        @keyframes dealL { 0% { transform: rotate(15deg); } 30% { transform: rotate(100deg); } 100% { transform: rotate(15deg); } }
+        @keyframes dealR { 0% { transform: rotate(-15deg); } 60% { transform: rotate(-100deg); } 100% { transform: rotate(-15deg); } }
+
+        /* --- 3D CARD RENDERING --- */
+        .card-zone {
+            position: absolute; top: 280px; width: 90%;
+            display: flex; justify-content: space-around;
+        }
+        .score-pill {
+            background: rgba(0,0,0,0.9); border: 2px solid #c5a059;
+            padding: 10px 30px; border-radius: 30px; font-family: 'Cinzel', serif;
+            color: #f7ef8a; font-size: 24px; box-shadow: 0 0 20px rgba(197,160,89,0.5);
+        }
+        .cards { display: flex; gap: 20px; margin-top: 30px; min-height: 180px; }
+
+        .card-item {
+            width: 110px; height: 165px; border-radius: 12px;
+            transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .card-item.flipped { transform: rotateY(180deg) translateZ(20px); }
+        .card-side {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 900;
+        }
+        .back { background: radial-gradient(#222, #000); border: 4px solid #c5a059; }
+        .front { background: #fff; color: #000; transform: rotateY(180deg); border: 1px solid #999; }
+
+        /* --- BETTING & ROADMAPS --- */
+        .bottom-ui {
+            position: absolute; bottom: 30px; width: 95%; height: 160px;
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+
+        .roadmap-container {
+            width: 500px; height: 140px; background: rgba(255,255,255,0.95);
+            border-radius: 10px; border: 3px solid #1a110a; display: flex;
+        }
+        .big-road { flex: 1; display: grid; grid-template-columns: repeat(22, 1fr); grid-template-rows: repeat(6, 1fr); gap: 1px; background: #ccc; }
+        .cell { background: #fff; display: flex; align-items: center; justify-content: center; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; }
+        .dot.p { border-color: var(--player); } .dot.b { border-color: var(--banker); }
+
+        .betting-buttons {
+            display: flex; gap: 20px; transform: rotateX(20deg);
+        }
+        .bet-spot {
+            width: 200px; height: 120px; background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 20px;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: 0.3s;
+        }
+        .bet-spot:hover { background: rgba(255,255,255,0.15); border-color: #c5a059; }
+        .bet-spot h3 { margin: 0; font-size: 28px; font-weight: 900; }
+
+        .pie-chart-stats {
+            width: 140px; height: 140px; background: rgba(0,0,0,0.7);
+            border-radius: 50%; border: 4px solid #c5a059;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: bold; color: #f7ef8a;
+        }
+
+        /* --- CHIPS --- */
+        .chip-stack {
+            position: absolute; bottom: 200px; right: 40px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .chip {
+            width: 70px; height: 70px; border-radius: 50%; border: 6px dashed #fff;
+            display: flex; align-items: center; justify-content: center; font-weight: 900;
+            cursor: pointer; transition: 0.2s; box-shadow: 0 10px 0 rgba(0,0,0,0.5);
+        }
+        .chip.active { transform: translateX(-20px) scale(1.1); border-color: #f7ef8a; box-shadow: 0 10px 20px rgba(197,160,89,0.8); }
+
+        .timer-glow {
+            position: absolute; top: 130px; width: 100px; height: 100px;
+            border-radius: 50%; border: 5px solid #c5a059;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 900; color: #f7ef8a;
+            box-shadow: 0 0 30px rgba(197,160,89,0.6);
+            background: rgba(0,0,0,0.8);
+        }
+
+        #notification {
+            position: absolute; top: 40%; font-size: 80px; font-family: 'Cinzel', serif;
+            text-shadow: 0 0 30px #000; display: none; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+    <div style="position:absolute; top:40px; right:60px; font-size:30px; color:#f7ef8a; font-weight:900;">
+        BALANCE: $<span id="balance">50000</span>
+    </div>
+
+    <div class="dealer-area">
+        <div class="dealer-container">
+            <div class="dealer-body">
+                <div class="shoulder-l"></div><div class="shoulder-r"></div>
+            </div>
+            <div style="position:absolute; top:-100px; left:260px; width:80px; height:100px; background:#f3cbb1; border-radius:40px;"></div>
+            <div class="arm arm-l">
+                <div class="forearm"><div class="hand"></div></div>
+            </div>
+            <div class="arm arm-r">
+                <div class="forearm"><div class="hand"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timer-glow" id="timer">15</div>
+    <div id="notification">PLAYER WINS</div>
+
+    <div class="card-zone">
+        <div align="center">
+            <div class="score-pill">PLAYER: <span id="p-score">0</span></div>
+            <div class="cards" id="p-cards"></div>
+        </div>
+        <div align="center">
+            <div class="score-pill">BANKER: <span id="b-score">0</span></div>
+            <div class="cards" id="b-cards"></div>
+        </div>
+    </div>
+
+    <div class="bottom-ui">
+        <div class="roadmap-container">
+            <div style="width:100px; border-right:1px solid #ccc; padding:10px; color:#000; font-size:12px; font-weight:900;">
+                HISTORY<br><br>
+                P: <span id="hist-p">0</span><br>
+                B: <span id="hist-b">0</span><br>
+                T: <span id="hist-t">0</span>
+            </div>
+            <div class="big-road" id="road-grid"></div>
+        </div>
+
+        <div class="betting-buttons">
+            <div class="bet-spot" style="color:var(--player)" onclick="bet('player')">
+                <h3>PLAYER</h3><span id="bet-p">$0</span>
+            </div>
+            <div class="bet-spot" style="color:var(--tie)" onclick="bet('tie')">
+                <h3>TIE</h3><span id="bet-t">$0</span>
+            </div>
+            <div class="bet-spot" style="color:var(--banker)" onclick="bet('banker')">
+                <h3>BANKER</h3><span id="bet-b">$0</span>
+            </div>
+        </div>
+
+        <div class="pie-chart-stats">
+            <div id="pie-p" style="color:var(--player)">P: 0%</div>
+            <div id="pie-b" style="color:var(--banker)">B: 0%</div>
+            <div style="font-size:10px; margin-top:5px; opacity:0.6">WIN RATE</div>
+        </div>
+    </div>
+
+    <div class="chip-stack">
+        <div class="chip" style="background:#1e3799" onclick="setChip(100, this)">100</div>
+        <div class="chip active" style="background:#8258fa" onclick="setChip(500, this)">500</div>
+        <div class="chip" style="background:#e58e26" onclick="setChip(1000, this)">1K</div>
+        <div class="chip" style="background:#b71540" onclick="setChip(5000, this)">5K</div>
+    </div>
+</div>
+
+<script>
+    let state = {
+        balance: 50000, chip: 500, bets: {player:0, banker:0, tie:0},
+        history: [], isDealing: false, timer: 15
+    };
+
+    function initRoad() {
+        const grid = document.getElementById('road-grid');
+        grid.innerHTML = '';
+        for(let i=0; i<132; i++) grid.innerHTML += <div class="cell" id="c-${i}"></div>;
+    }
+
+    function setChip(val, el) {
+        if(state.isDealing) return;
+        state.chip = val;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function bet(type) {
+        if(state.isDealing || state.balance < state.chip) return;
+        state.balance -= state.chip;
+        state.bets[type] += state.chip;
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('balance').innerText = state.balance.toLocaleString();
+        document.getElementById('bet-p').innerText = '$' + state.bets.player;
+        document.getElementById('bet-b').innerText = '$' + state.bets.banker;
+        document.getElementById('bet-t').innerText = '$' + state.bets.tie;
+    }
+
+    function startTimer() {
+        state.timer = 15;
+        let t = setInterval(() => {
+            state.timer--;
+            document.getElementById('timer').innerText = state.timer;
+            if(state.timer <= 0) { clearInterval(t); deal(); }
+        }, 1000);
+    }
+
+    async function deal() {
+        state.isDealing = true;
+        document.getElementById('stage').classList.add('dealing');
+        document.getElementById('timer').style.display = 'none';
+        
+        document.getElementById('p-cards').innerHTML = '';
+        document.getElementById('b-cards').innerHTML = '';
+
+        let p1 = getCard(), p2 = getCard(), b1 = getCard(), b2 = getCard();
+
+        // Deal cards
+        await animateCard('p-cards', p1); await animateCard('b-cards', b1);
+        await animateCard('p-cards', p2); await animateCard('b-cards', b2);
+
+        await new Promise(r => setTimeout(r, 1000));
+
+        // Reveal
+        flipCards('p-cards'); 
+        let ps = (p1.pts + p2.pts) % 10;
+        document.getElementById('p-score').innerText = ps;
+        
+        await new Promise(r => setTimeout(r, 1000));
+        
+        flipCards('b-cards');
+        let bs = (b1.pts + b2.pts) % 10;
+        document.getElementById('b-score').innerText = bs;
+
+        resolveWinner(ps, bs);
+    }
+
+    async function animateCard(id, data) {
+        let container = document.getElementById(id);
+        let card = document.createElement('div');
+        card.className = 'card-item';
+        card.innerHTML = <div class="card-side back"></div><div class="card-side front" style="color:${data.c}">${data.v}<br>${data.s}</div>;
+        container.appendChild(card);
+        await new Promise(r => setTimeout(r, 400));
+    }
+
+    function flipCards(id) {
+        document.getElementById(id).querySelectorAll('.card-item').forEach(c => c.classList.add('flipped'));
+    }
+
+    function getCard() {
+        const suits = ['♠','♣','♥','♦'];
+        const vals = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+        let vi = Math.floor(Math.random()*13);
+        let si = Math.floor(Math.random()*4);
+        return { v: vals[vi], s: suits[si], pts: vi>=9?0:vi+1, c: si>1?'red':'black' };
+    }
+
+    function resolveWinner(p, b) {
+        let win = p > b ? 'p' : (b > p ? 'b' : 't');
+        let msg = document.getElementById('notification');
+        msg.style.display = 'block';
+        msg.innerText = win === 'p' ? 'PLAYER WINS' : (win === 'b' ? 'BANKER WINS' : 'TIE');
+        msg.style.color = win === 'p' ? 'var(--player)' : (win === 'b' ? 'var(--banker)' : 'var(--tie)');
+
+        if(win === 'p') state.balance += state.bets.player * 2;
+        if(win === 'b') state.balance += state.bets.banker * 1.95;
+        if(win === 't') state.balance += state.bets.tie * 9 + state.bets.player + state.bets.banker;
+
+        state.history.push(win);
+        drawRoadmap();
+
+        setTimeout(() => {
+            msg.style.display = 'none';
+            state.isDealing = false;
+            state.bets = {player:0, banker:0, tie:0};
+            document.getElementById('stage').classList.remove('dealing');
+            document.getElementById('timer').style.display = 'flex';
+            updateUI();
+            startTimer();
+        }, 3000);
+    }
+
+    function drawRoadmap() {
+        let pCount = state.history.filter(x => x==='p').length;
+        let bCount = state.history.filter(x => x==='b').length;
+        let total = state.history.length;
+
+        document.getElementById('hist-p').innerText = pCount;
+        document.getElementById('hist-b').innerText = bCount;
+        document.getElementById('hist-t').innerText = total - pCount - bCount;
+        
+        document.getElementById('pie-p').innerText = P: ${Math.round(pCount/total*100)}%;
+        document.getElementById('pie-b').innerText = B: ${Math.round(bCount/total*100)}%;
+
+        // Simple Big Road Logic
+        let col = 0, row = 0, last = '';
+        initRoad();
+        state.history.forEach(h => {
+            if(h === 't') return;
+            if(last && h !== last) { col++; row = 0; }
+            let cell = document.getElementById(c-${row*22 + col});
+            if(cell) cell.innerHTML = <div class="dot ${h}"></div>;
+            last = h; row++;
+        });
+    }
+
+    initRoad();
+    startTimer();
+</script>
+</body>
+</html>
